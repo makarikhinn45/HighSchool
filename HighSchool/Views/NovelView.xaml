@@ -1,0 +1,99 @@
+<UserControl x:Class="HighSchool.Views.NovelView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="720" d:DesignWidth="1280">
+
+    <Grid Background="#1A1A2E">
+        <Image x:Name="SceneBackground" Stretch="UniformToFill" Opacity="0.5"/>
+        
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Back button -->
+            <Button Grid.Row="0"
+                    Content="◀ НАЗАД"
+                    Click="BackToMenu_Click"
+                    Width="100"
+                    Height="30"
+                    FontSize="12"
+                    Background="Transparent"
+                    Foreground="#888888"
+                    HorizontalAlignment="Left"
+                    Margin="20,10,0,0"/>
+
+            <!-- Thought bubble at top (above dialog) -->
+            <Border Grid.Row="1"
+                    x:Name="ThoughtBubble"
+                    Visibility="Collapsed"
+                    Background="White"
+                    CornerRadius="20"
+                    Padding="30,20"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Top"
+                    Margin="0,30,0,0">
+                <TextBlock x:Name="ThoughtText"
+                           FontSize="22"
+                           TextWrapping="Wrap"
+                           Foreground="#333333"
+                           TextAlignment="Center"
+                           MaxWidth="800"/>
+            </Border>
+
+            <!-- Dialog box at bottom -->
+            <Border Grid.Row="2"
+                    Background="#2D2D44"
+                    CornerRadius="15"
+                    Padding="40,30"
+                    Margin="20,0,20,20"
+                    VerticalAlignment="Bottom">
+                <StackPanel>
+                    <!-- Character name -->
+                    <TextBlock x:Name="CharacterNameText"
+                               FontSize="18"
+                               FontWeight="Bold"
+                               Foreground="#E94560"
+                               Margin="0,0,0,15"
+                               HorizontalAlignment="Left"/>
+                    
+                    <!-- Main text -->
+                    <TextBlock x:Name="SceneText"
+                               FontSize="28"
+                               TextWrapping="Wrap"
+                               Foreground="#FFFFFF"
+                               LineHeight="40"
+                               Margin="0,0,0,20"/>
+                    
+                    <!-- Buttons -->
+                    <StackPanel Orientation="Horizontal" 
+                                HorizontalAlignment="Right">
+                        <Button x:Name="ContinueBtn"
+                                Content="Далее ▶"
+                                Click="ContinueBtn_Click"
+                                Width="180"
+                                Height="50"
+                                FontSize="18"
+                                Background="#E94560"
+                                Foreground="White"/>
+                        <Button x:Name="PlayBtn"
+                                Content="Играть"
+                                Click="PlayBtn_Click"
+                                Width="180"
+                                Height="50"
+                                FontSize="18"
+                                Background="#533483"
+                                Foreground="White"
+                                Margin="20,0,0,0"
+                                Visibility="Collapsed"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>
