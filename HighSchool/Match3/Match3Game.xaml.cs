@@ -174,7 +174,7 @@ public partial class Match3Game : UserControl
         }
         else if (_selectedIdx == idx)
         {
-            _selectedButton.Opacity = 1.0;
+            if (_selectedButton != null) _selectedButton.Opacity = 1.0;
             _selectedIdx = -1;
             _selectedButton = null;
         }
